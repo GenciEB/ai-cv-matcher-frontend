@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV × Job Matcher — AI-powered fit analysis</title>
+  <meta name="description" content="Paste your CV and a job description. Get a fit score, keyword gap analysis, and a tailored cover letter in seconds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="badge"><div class="badge-dot"></div> AI-powered</div>
+      <h1>CV <span class="accent">×</span> Job Matcher</h1>
+      <p class="subtitle">Paste your CV and a job description. Get a fit score, gap analysis, and a tailored cover letter.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="1" width="10" height="13" rx="1.5" stroke="currentColor" stroke-width="1.3"/><line x1="4.5" y1="5" x2="9.5" y2="5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="4.5" y1="7.5" x2="9.5" y2="7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="4.5" y1="10" x2="7" y2="10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Your CV
+        </div>
+        <textarea id="cv-input" placeholder="Paste your CV or resume here...&#10;&#10;Include your work experience, skills, education, and any relevant achievements."></textarea>
+      </div>
+      <div class="card">
+        <div class="card-label">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="2" width="13" height="12" rx="1.5" stroke="currentColor" stroke-width="1.3"/><line x1="4" y1="6" x2="12" y2="6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="4" y1="8.5" x2="12" y2="8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="4" y1="11" x2="8" y2="11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Job Description
+        </div>
+        <textarea id="jd-input" placeholder="Paste the job description here...&#10;&#10;Include the role title, responsibilities, required skills, and qualifications."></textarea>
+      </div>
+    </div>
+
+    <div class="error-box" id="error-box"></div>
+
+    <div class="actions">
+      <button class="btn-primary" id="analyze-btn" onclick="analyze()">
+        <div class="spinner" id="spinner"></div>
+        <span id="btn-text">Analyse Match</span>
+      </button>
+      <button class="btn-secondary" onclick="reset()">Clear</button>
+    </div>
+
+    <div class="loading-state" id="loading-state">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+      <p>Analysing your CV against the job description...</p>
+    </div>
+
+    <div class="results card" id="results">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('overview')">Overview</button>
+        <button class="tab" onclick="switchTab('keywords')">Keywords</button>
+        <button class="tab" onclick="switchTab('suggestions')">Suggestions</button>
+        <button class="tab" onclick="switchTab('cover')">Cover Letter</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-overview">
+        <div class="score-row">
+          <div class="score-circle" id="score-circle">
+            <span id="score-num">—</span>
+            <span class="score-label-small">/ 100</span>
+          </div>
+          <div class="score-meta">
+            <div class="score-title" id="score-title">—</div>
+            <div class="score-desc" id="score-desc">—</div>
+          </div>
+        </div>
+        <div class="section-title">Summary</div>
+        <p id="summary-text"></p>
+      </div>
+
+      <div class="tab-panel" id="tab-keywords">
+        <div class="section-title">Matched keywords</div>
+        <div class="tags" id="matched-tags"></div>
+        <div class="section-title">Missing keywords</div>
+        <div class="tags" id="missing-tags"></div>
+      </div>
+
+      <div class="tab-panel" id="tab-suggestions">
+        <div class="section-title">How to strengthen your application</div>
+        <ul class="suggestions-list" id="suggestions-list"></ul>
+      </div>
+
+      <div class="tab-panel" id="tab-cover">
+        <div class="section-title">
+          Tailored cover letter
+          <button class="copy-btn" onclick="copyCover()">Copy</button>
+        </div>
+        <div class="cover-box" id="cover-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
